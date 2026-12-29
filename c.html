@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unwind Lab｜難しい話を解きほぐす</title>
+<meta name="description" content="AI・ロボット・テクノロジーの難しい話を、小中学生でも分かる形に解きほぐします。未来の話の読み物、遊べるゲーム、仕事の道具を置いています。">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro JP","Hiragino Sans","Noto Sans JP",sans-serif;background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.nav{position:sticky;top:0;z-index:10;height:48px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:12px;
+ background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav a{color:#d2d2d7}.nav .logo{color:#f5f5f7;font-weight:600;letter-spacing:.06em}
+.sec{position:relative;text-align:center;overflow:hidden}
+.eyebrow{font-size:17px;font-weight:600;margin:0 0 6px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(40px,8vw,80px)}
+h2{font-size:clamp(34px,6vw,56px)}
+.sub{font-size:clamp(19px,2.4vw,24px);line-height:1.5;margin:12px auto 0;max-width:640px;font-weight:400}
+.links{margin-top:18px;display:flex;gap:28px;justify-content:center;font-size:19px}
+.links a{color:#2997ff}.links a::after{content:" ›"}
+.light{background:#f5f5f7;color:#1d1d1f}.light .links a{color:#0066cc}.light .note{color:#6e6e73}
+.note{font-size:14px;color:#86868b;margin-top:14px;line-height:1.6}
+.price{font-size:21px;font-weight:600;margin-top:14px}
+
+/* ヒーロー */
+.hero{height:calc(100svh - 48px);min-height:640px;max-height:980px;display:flex;flex-direction:column;justify-content:flex-start;padding-top:min(8vh,72px)}
+.hero canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:56%;z-index:0}
+.hero .txt{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;left:50%;bottom:8%;width:min(120vw,1100px);height:46%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(232,201,135,.16),transparent 65%);z-index:0;pointer-events:none}
+.hero .eyebrow{color:#86868b;font-weight:500;letter-spacing:.04em}
+
+/* ゲーム */
+.game{padding:72px 0 0;background:#000}
+.game .pw{position:relative;width:min(100%,660px);margin:36px auto 0}
+.game .pic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 28%}
+.game .pw::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,transparent 18%,transparent 82%,#000),linear-gradient(#000,transparent 14%,transparent 70%,#000)}
+
+/* 建設 */
+.work{padding:80px 20px 0}
+.device{display:block;width:min(64vw,300px);margin:40px auto -2px;border-radius:44px 44px 0 0;border:10px solid #1d1d1f;border-bottom:0;
+ box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+
+/* 2つ並び */
+.tiles{display:grid;gap:12px;padding:12px;background:#fff}
+.tile{border-radius:0;padding:56px 20px 60px;text-align:center}
+.tile.dark{background:#000;color:#f5f5f7}
+.tile.gray{background:#f5f5f7;color:#1d1d1f}
+.tile h2{font-size:clamp(30px,4.6vw,44px)}
+.tile .sub{font-size:19px}
+.tile.dark .links a{color:#2997ff}.tile.gray .links a{color:#0066cc}
+.soon{display:inline-block;font-size:12px;font-weight:600;color:#f5a623;border:1px solid #f5a623;border-radius:999px;padding:2px 10px;margin-bottom:12px}
+.mark{width:84px;height:84px;margin:0 auto 22px;border-radius:22px;display:grid;place-items:center}
+.tile.dark .mark{background:linear-gradient(145deg,#2c2c2e,#0b0b0c);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.tile.gray .mark{background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}
+.mark svg{width:40px;height:40px;fill:none;stroke-width:1.6}
+.tile.dark .mark svg{stroke:#e8c987}.tile.gray .mark svg{stroke:#1d1d1f}
+@media(min-width:760px){.tiles{grid-template-columns:1fr 1fr 1fr}.tile{padding:72px 28px 80px}}
+
+footer{background:#f5f5f7;color:#6e6e73;font-size:12px;line-height:2.2;text-align:center;padding:28px 20px 40px;border-top:1px solid #d2d2d7}
+footer a{color:#424245}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<nav class="nav"><a class="logo" href="#top">Unwind Lab</a><a href="#play">遊ぶ</a><a href="#work">仕事の道具</a><a href="#read">読む</a></nav>
+
+<section class="sec hero" id="top">
+ <canvas id="ribbon" aria-hidden="true"></canvas>
+ <div class="txt">
+  <p class="eyebrow">AI・ロボット・テクノロジー</p>
+  <h1>難しい話を、<br>解きほぐす。</h1>
+  <p class="sub">ややこしい未来の話を、<br>小中学生でも分かる形に。</p>
+  <div class="links"><a href="https://www.instagram.com/unwind.lab.jp/">リールを見る</a><a href="https://note.com/nuage0221">noteを読む</a></div>
+ </div>
+</section>
+
+<section class="sec game" id="play">
+ <p class="eyebrow" style="color:#86868b">無料のWebゲーム</p>
+ <h2>別班員 適性試験</h2>
+ <p class="sub">AIと一緒に作った。<br>ゲームくらい、作れる。</p>
+ <div class="links"><a href="https://beppan-shiken.pages.dev/">無料で遊ぶ</a></div>
+ <div class="pw"><img class="pic" src="assets/game-scene.jpg" alt="別班員 適性試験の試験官の場面"></div>
+</section>
+
+<section class="sec light work" id="work">
+ <p class="eyebrow">建設会社向け</p>
+ <h2>申請書まとめ<br>入力パッケージ</h2>
+ <p class="sub">物件情報を一度入れるだけで、<br>4つの申請書がそろう。</p>
+ <p class="price">150,000円（税込）</p>
+ <div class="links"><a href="https://nuage21.github.io/kenchiku-ai/">案内ページを見る</a></div>
+ <p class="note">確認申請・性能評価・長期優良住宅・BELS。図面や計算書は含まれません。</p>
+ <img class="device" src="assets/kenchiku.jpg" alt="建設会社向けパッケージの案内ページの画面">
+</section>
+
+<div class="tiles" id="read">
+ <div class="tile dark">
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+  <p class="eyebrow">手順書PDF</p>
+  <h2>Museへの頼み方を、<br>手順書に。</h2>
+  <p class="sub">1,480円〜10,000円（税込）</p>
+  <div class="links"><a href="./products.html">商品一覧を見る</a></div>
+  <p class="note">購入後2営業日以内にメールでお送りします。<br>Museの契約は別途必要です。</p>
+ </div>
+ <div class="tile gray">
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg></div>
+  <p class="eyebrow">note</p>
+  <h2>未来の話を、<br>もっと深く。</h2>
+  <p class="sub">暮らしと仕事をAIに任せる方法も。</p>
+  <div class="links"><a href="https://note.com/nuage0221">noteを読む</a></div>
+ </div>
+ <div class="tile dark">
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3"/><path d="M14 17h6V5"/></svg></div>
+  <span class="soon">準備中</span>
+  <p class="eyebrow">未来の話の教材</p>
+  <h2>リールの話を、<br>文字でじっくり。</h2>
+  <p class="sub">500円程度で準備しています。</p>
+  <p class="note">まだ発売していません。</p>
+ </div>
+</div>
+
+<footer>
+Unwind Lab（運営者：井川凌汰）<br>
+Instagram：<a href="https://www.instagram.com/unwind.lab.jp/">@unwind.lab.jp</a><br>
+<a href="https://nuage21.github.io/team-quiz/tokushoho.html">特定商取引法に基づく表記（手順書PDF）</a><br>
+<a href="https://nuage21.github.io/kenchiku-ai/tokushoho.html">特定商取引法に基づく表記（建設会社向け）</a>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './assets/vendor/RoomEnvironment.js';
+const cv=document.getElementById('ribbon');
+let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove()}
+if(r){
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+// ほどけるリボン：なめらかな曲線に沿って、少しずつねじれる帯をつくる
+const pts=[];for(let i=0;i<24;i++){const t=i/24*Math.PI*2;pts.push(new THREE.Vector3(Math.sin(t)*2.7,Math.cos(t)*.45+Math.sin(3*t)*.12,Math.sin(2*t)*1.25))}
+const curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');
+const N=900,W=.42,fr=curve.computeFrenetFrames(N,true),pos=[],nor=[],idx=[];
+for(let i=0;i<=N;i++){const u=i/N,p=curve.getPointAt(u),j=i%N,n=fr.normals[j],b=fr.binormals[j],a=u*Math.PI*4;
+ const d=n.clone().multiplyScalar(Math.cos(a)).add(b.clone().multiplyScalar(Math.sin(a))).multiplyScalar(W*(.55+.45*Math.sin(u*Math.PI*2)**2));
+ const nn=n.clone().multiplyScalar(-Math.sin(a)).add(b.clone().multiplyScalar(Math.cos(a)));
+ for(const s of[-1,1]){pos.push(p.x+d.x*s,p.y+d.y*s,p.z+d.z*s);nor.push(nn.x,nn.y,nn.z)}
+ if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
+const m=new THREE.MeshPhysicalMaterial({color:0xc99434,metalness:1,roughness:.28,envMapIntensity:.85,clearcoat:.6,clearcoatRoughness:.15,side:THREE.DoubleSide});
+const mesh=new THREE.Mesh(g,m);scene.add(mesh);
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,4,5);scene.add(key);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
+ const narrow=w/h<1.4;cam.position.set(0,2.2,narrow?14.5:9.2);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const t0=performance.now();
+function tick(){const t=(performance.now()-t0)/1000;mesh.rotation.y=.35+t*.12;mesh.rotation.x=.25+Math.sin(t*.3)*.08;r.render(scene,cam);if(!still)requestAnimationFrame(tick)}
+tick();}
+</script>
+</body>
+</html>
