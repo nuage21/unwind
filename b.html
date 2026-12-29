@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unwind Lab｜難しい話を解きほぐす</title>
+<meta name="description" content="AI・ロボット・テクノロジーの難しい話を、小中学生でも分かる形に解きほぐします。未来の話の読み物、遊べるゲーム、仕事の道具を置いています。">
+<style>
+:root{--bg:#f4f6fb;--text:#0d1330;--sub:#4d5677;--line:rgba(13,19,48,.1);--holo:linear-gradient(120deg,#7cf7ff,#a78bfa 30%,#ff9ad5 55%,#ffe58a 80%,#7cf7ff)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(40vmax 40vmax at 20% 20%,rgba(124,247,255,.45),transparent 60%),radial-gradient(38vmax 38vmax at 85% 30%,rgba(167,139,250,.42),transparent 60%),radial-gradient(40vmax 40vmax at 50% 90%,rgba(255,154,213,.35),transparent 60%);
+ filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.15) rotate(6deg)}}
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(13,19,48,.13) 1px,transparent 1.2px);background-size:22px 22px;
+ mask-image:linear-gradient(#000,transparent 70%);-webkit-mask-image:linear-gradient(#000,transparent 70%)}
+main{position:relative;z-index:1;overflow-x:clip;max-width:1040px;margin:auto;padding:0 20px 56px}
+
+/* ヒーロー */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.mark{font-weight:800;letter-spacing:.14em;font-size:15px}
+.mark span{background:linear-gradient(90deg,#3a7bff,#9b5cff,#ff4fae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.insta{font-size:13px;font-weight:700;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.hero{display:grid;gap:10px;align-items:center;padding:20px 0 10px}
+.orb-wrap{position:relative;width:min(78vw,340px);aspect-ratio:1;margin:8px auto 0}
+.orb{position:absolute;inset:14%;border-radius:50%;background:conic-gradient(from 0deg,#7cf7ff,#a78bfa,#ff9ad5,#ffe58a,#7cf7ff);
+ filter:saturate(1.2);animation:spin 14s linear infinite;box-shadow:0 30px 80px -20px rgba(120,90,255,.55)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.15) 32%,transparent 60%),radial-gradient(circle at 70% 80%,rgba(13,19,48,.25),transparent 55%)}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(13,19,48,.18);transform:rotateX(70deg);animation:tilt 9s linear infinite}
+.ring.r2{inset:6%;border-color:rgba(167,139,250,.55);animation-duration:13s;animation-direction:reverse}
+.sat{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(124,247,255,.5),0 6px 16px rgba(13,19,48,.25);top:50%;left:50%;margin:-7px;animation:orbit 7s linear infinite}
+.sat.s2{animation-duration:11s;animation-delay:-4s;width:10px;height:10px;margin:-5px;box-shadow:0 0 0 4px rgba(255,154,213,.55)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tilt{to{transform:rotateX(70deg) rotateZ(360deg)}}
+@keyframes orbit{from{transform:rotate(0) translateX(min(34vw,150px)) scaleY(.6)}to{transform:rotate(360deg) translateX(min(34vw,150px)) scaleY(.6)}}
+.copy{text-align:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-bottom:14px}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.35;margin:0 0 14px;font-weight:800;letter-spacing:.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#3a7bff,#9b5cff,#ff4fae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:16px;line-height:1.9;color:var(--sub);margin:0 auto;max-width:520px}
+
+/* カプセル（詰め合わせ） */
+.capsules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 6px}
+.cap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:800;font-size:14px;backdrop-filter:blur(8px)}
+.cap b{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--g);color:#fff;box-shadow:0 8px 18px -6px var(--s)}
+h2{font-size:24px;margin:48px 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-size:12px;letter-spacing:.24em;color:var(--sub);font-weight:700}
+.grid{display:grid;gap:16px;margin-top:14px}
+.card{position:relative;border-radius:26px;padding:22px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 20px 50px -30px rgba(40,40,120,.45);overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--holo)}
+.card h3{font-size:21px;line-height:1.45;margin:4px 0 8px}
+.card p{margin:0 0 12px;line-height:1.85;color:var(--sub);font-size:15px}
+.kind{font-size:12px;font-weight:700;letter-spacing:.12em;color:#6a5cff}
+.soon{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff3c4;color:#7a5a00;margin-left:6px;vertical-align:3px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--text);color:#fff;font-weight:800;text-decoration:none;font-size:15px}
+.btn.holo{background:linear-gradient(90deg,#3a7bff,#9b5cff,#ff4fae);box-shadow:0 10px 24px -10px #9b5cff}
+.price{font-size:25px;font-weight:800;margin:2px 0 12px}
+.price small{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.media{display:block;width:100%;border-radius:18px;margin-bottom:16px}
+.scene{aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+.tablet{display:block;width:70%;max-width:230px;margin:0 auto 16px;border-radius:22px;border:7px solid #0d1330;box-shadow:0 24px 40px -18px rgba(13,19,48,.6)}
+@media(min-width:760px){
+ .hero{grid-template-columns:1.1fr .9fr;padding-top:40px}
+ .copy{text-align:left}.lead{margin:0}
+ .capsules{max-width:460px}
+ .two{grid-template-columns:1fr 1fr}
+ .wide{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+ .wide .media,.wide .tablet{margin:0}
+ .wide.k{grid-template-columns:240px 1fr}
+}
+footer{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--sub);line-height:2.1;padding:20px 20px 40px}
+footer a{color:#5b4bff;text-decoration:none;font-weight:700}
+@media(prefers-reduced-motion:reduce){.aura,.orb,.ring,.sat{animation:none}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<div class="dots" aria-hidden="true"></div>
+<main>
+<div class="top"><div class="mark"><span>UNWIND</span> LAB</div><a class="insta" href="https://www.instagram.com/unwind.lab.jp/">Instagram</a></div>
+
+<section class="hero">
+ <div class="orb-wrap" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="orb"></div><div class="sat"></div><div class="sat s2"></div></div>
+ <div class="copy">
+  <span class="eyebrow">AI ・ ロボット ・ テクノロジー</span>
+  <h1>難しい話を、<br><em>解きほぐす。</em></h1>
+  <p class="lead">ややこしい未来の話を、小中学生でも分かる形にしてお届けします。</p>
+  <div class="capsules">
+   <a class="cap" href="#play" style="--g:linear-gradient(135deg,#ff7ac6,#ffb36b);--s:#ff7ac6"><b>▶</b>遊べる</a>
+   <a class="cap" href="#read" style="--g:linear-gradient(135deg,#43d9ff,#5b7bff);--s:#43d9ff"><b>◎</b>読む</a>
+   <a class="cap" href="#work" style="--g:linear-gradient(135deg,#9b5cff,#5b4bff);--s:#9b5cff"><b>◆</b>仕事の道具</a>
+  </div>
+ </div>
+</section>
+
+<h2 id="play">遊べるもの <small>PLAY</small></h2>
+<div class="grid">
+ <div class="card wide">
+  <img class="media scene" src="assets/game-scene.jpg" alt="別班員 適性試験の試験官の場面">
+  <div>
+   <div class="kind">無料のWebゲーム</div>
+   <h3>別班員 適性試験</h3>
+   <p>AIと一緒に作った、無料で遊べるWebゲームです。AIを活用すれば、ゲームくらい作れる。その実例として置いています。</p>
+   <a class="btn holo" href="https://beppan-shiken.pages.dev/">無料で遊ぶ</a>
+  </div>
+ </div>
+</div>
+
+<h2 id="read">読むもの <small>READ</small></h2>
+<div class="grid two">
+ <div class="card">
+  <div class="kind">教材</div>
+  <h3>未来の話の教材<span class="soon">準備中</span></h3>
+  <p>リールで話した未来の話を、文字でじっくり読める形にまとめます。500円程度で出せるよう準備しています。まだ発売していません。</p>
+ </div>
+ <div class="card">
+  <div class="kind">読み物</div>
+  <h3>note</h3>
+  <p>未来の話の深掘りや、暮らしと仕事をAIに任せる方法を書いています。</p>
+  <a class="btn" href="https://note.com/nuage0221">noteを読む</a>
+ </div>
+</div>
+
+<h2 id="work">仕事の道具 <small>大人向け</small></h2>
+<div class="grid">
+ <div class="card wide k">
+  <img class="tablet" src="assets/kenchiku.jpg" alt="建設会社向けパッケージの案内ページの画面">
+  <div>
+   <div class="kind">Excel＋教育資料</div>
+   <h3>建設会社向け 申請書まとめ入力パッケージ</h3>
+   <p>物件情報を一度入れると、確認申請・性能評価・長期優良住宅・BELSの申請書（様式）がそろいます。図面や計算書は含まれません。</p>
+   <div class="price">150,000円<small>（税込）</small></div>
+   <a class="btn" href="https://nuage21.github.io/kenchiku-ai/">案内ページを見る</a>
+  </div>
+ </div>
+ <div class="card">
+  <div class="kind">手順書PDF</div>
+  <h3>Museの頼み方と、暮らし・仕事の仕組み化</h3>
+  <p>AIエージェントMuseの手順書PDFです。購入後2営業日以内にメールでお送りします。Museの契約は別途必要です。</p>
+  <div class="price">1,480円〜10,000円<small>（税込）</small></div>
+  <a class="btn" href="./products.html">商品一覧を見る</a>
+ </div>
+</div>
+</main>
+<footer>
+Unwind Lab（運営者：井川凌汰）<br>
+Instagram：<a href="https://www.instagram.com/unwind.lab.jp/">@unwind.lab.jp</a><br>
+<a href="https://nuage21.github.io/team-quiz/tokushoho.html">特定商取引法に基づく表記（手順書PDF）</a><br>
+<a href="https://nuage21.github.io/kenchiku-ai/tokushoho.html">特定商取引法に基づく表記（建設会社向け）</a>
+</footer>
+</body>
+</html>
